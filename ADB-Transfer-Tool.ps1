@@ -303,7 +303,7 @@ while ($true) {
         "3" { Start-PullSd }
         "4" { Start-PushInternal }
         "5" { Start-PushSd }
-        "0" { break }
+        "0" { return }
         default { }
     }
 }
