@@ -3,6 +3,7 @@
 set -u
 
 menu() {
+  check_connection
   clear
   echo "===================================================="
   echo "     ADB TRANSFER TOOL V1.0 (CONNECTED)"
