@@ -177,7 +177,11 @@ function Start-PullSd {
         if ([string]::IsNullOrWhiteSpace($source)) { continue }
         if ($source -eq "0") { return }
 
-        $fullSource = "/storage/$sdid/$source"
+        if ($source -eq "*") {
+            $fullSource = "/storage/$sdid/."
+        } else {
+            $fullSource = "/storage/$sdid/$source"
+        }
         $dest = Remove-WrappingQuotes (Read-Host "Destination path on this computer")
         if ([string]::IsNullOrWhiteSpace($dest)) { continue }
 
