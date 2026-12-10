@@ -164,7 +164,7 @@ pull_internal() {
 
   echo
   echo "Transferring [\"$full_source\"] to [\"$dest\"]..."
-  if ! adb pull "$full_source" "$dest"; then
+  if ! adb pull -a "$full_source" "$dest"; then
     echo "[!] Transfer failed."
     read -r -p "Press Enter to continue..." _
     pull_internal
