@@ -140,7 +140,7 @@ function Start-PullInternal {
 
         Write-Host ""
         Write-Host "Transferring [\"$fullSource\"] to [\"$dest\"]..."
-        adb pull "$fullSource" "$dest"
+        adb pull -a "$fullSource" "$dest"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "[!] Transfer failed." -ForegroundColor Red
             Read-Host "Press Enter to continue"
