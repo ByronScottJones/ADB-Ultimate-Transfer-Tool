@@ -137,7 +137,7 @@ pull_internal() {
   check_connection
 
   echo "Current Folders in Internal Storage:"
-  adb shell ls -d /sdcard/*/
+  adb shell ls -d '/sdcard/*/'
   echo "=========================================="
   echo "Tip: Type \"0\" to go back."
   echo
