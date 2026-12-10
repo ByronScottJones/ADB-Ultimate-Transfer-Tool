@@ -38,25 +38,22 @@ menu() {
 }
 
 check_connection() {
-  if adb get-state >/dev/null 2>&1 && adb devices | awk 'NR>1 && $2=="device" {found=1} END {exit(found?0:1)}'; then
-    return 0
-  fi
-
-  clear
-  echo "===================================================="
-  echo "[!] NO ACTIVE DEVICE DETECTED"
-  echo "===================================================="
-  echo
-  echo "STATUS: Waiting for connection..."
-  echo
-  echo "TROUBLESHOOTING:"
-  echo "1. Unplug and Replug USB cable."
-  echo "2. Check phone screen for \"Allow USB Debugging?\" popup."
-  echo "3. Ensure the device is authorized and set to a supported USB mode."
-  echo
-  echo "Press Ctrl+C to quit or wait 3 seconds to retry..."
-  sleep 3
-  check_connection
+  until adb get-state >/dev/null 2>&1 && adb devices | awk 'NR>1 && $2=="device" {found=1} END {exit(found?0:1)}'; do
+    clear
+    echo "===================================================="
+    echo "[!] NO ACTIVE DEVICE DETECTED"
+    echo "===================================================="
+    echo
+    echo "STATUS: Waiting for connection..."
+    echo
+    echo "TROUBLESHOOTING:"
+    echo "1. Unplug and Replug USB cable."
+    echo "2. Check phone screen for \"Allow USB Debugging?\" popup."
+    echo "3. Ensure the device is authorized and set to a supported USB mode."
+    echo
+    echo "Press Ctrl+C to quit or wait 3 seconds to retry..."
+    sleep 3
+  done
 }
 
 explore() {
