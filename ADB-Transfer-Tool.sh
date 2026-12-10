@@ -203,7 +203,11 @@ pull_sd() {
     break
   done
 
-  full_source="/storage/$sdid/$source"
+  if [[ "$source" == "*" ]]; then
+    full_source="/storage/$sdid/."
+  else
+    full_source="/storage/$sdid/$source"
+  fi
 
   echo
   read -r -p "Destination path on this computer: " dest
