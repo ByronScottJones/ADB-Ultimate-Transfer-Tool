@@ -273,6 +273,7 @@ adb start-server *> $null
 Wait-ForConnection
 
 while ($true) {
+    Wait-ForConnection
     Clear-Host
     Write-Host "===================================================="
     Write-Host "     ADB TRANSFER TOOL V1.0 (CONNECTED)"
